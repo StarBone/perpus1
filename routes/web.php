@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\BukuController;
 use App\Http\Controllers\Admin\KategoriController;
+use App\Http\Controllers\Admin\RakController;
 use App\Http\Controllers\PengunjungController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +31,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     ]); })->name('admin.dashboard');
     // Route::get('/admin/kategori', [KategoriController::class, 'index'])->name('kategori');
     Route::resource('/admin/kategori', KategoriController::class)->only(['index', 'store', 'update', 'destroy'])->names('kategori');
+    Route::resource('/admin/rak', RakController::class)->only(['index', 'store', 'update', 'destroy'])->names('rak');
     Route::resource('/admin/pengunjung', PengunjungController::class)->only(['index', 'store', 'update', 'destroy'])->names('pengunjung');
     Route::get('/admin/buku', [BukuController::class, 'index'])->name('buku');
     Route::get('/admin/laporan', function () { return view('admin.buku.index'); })->name('laporan');

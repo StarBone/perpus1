@@ -13,8 +13,8 @@ class KategoriController extends Controller
 
         $data = Kategori::query()
         ->when($search, function ($query, $search) {
-            $query->where('name', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%");
+            $query->where('kode_kategori', 'like', "%{$search}%")
+                  ->orWhere('nama_kategori', 'like', "%{$search}%");
         })
         ->latest()
         ->paginate(10)

@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700">
+<nav x-data="{ open: false }" class="bg-card dark:bg-card border-b border-zinc-100 dark:border-zinc-800">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -23,6 +23,9 @@
                     </x-nav-link>
                     <x-nav-link :href="route('pengunjung.index')" :active="request()->routeIs('pengunjung.index')">
                         {{ __('Siswa & Guru') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('rak.index')" :active="request()->routeIs('rak.index')">
+                        {{ __('Lokasi Rak') }}
                     </x-nav-link>
                     <x-nav-link :href="route('laporan')" :active="request()->routeIs('laporan')">
                         {{ __('Laporan') }}
