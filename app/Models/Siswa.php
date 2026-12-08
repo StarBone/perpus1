@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Pengunjung extends Model
+class Siswa extends Model
 {
     use HasFactory;
 
@@ -21,5 +21,5 @@ class Pengunjung extends Model
      *
      * @var array
      */
-    protected $dates = ['id', 'created_at', 'updated_at', 'deleted_at'];
+    protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 }

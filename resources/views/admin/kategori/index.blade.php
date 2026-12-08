@@ -8,8 +8,9 @@
     <section x-data="{
         openModal: {{ $errors->any() && old('_method') !== 'PUT' ? 'true' : 'false' }},
         openEditModal: {{ $errors->any() && old('_method') === 'PUT' && old('kategori_id') ? 'true' : 'false' }},
-        editUrl: @js(old('_method') === 'PUT' && old('kategori_id') ? route('kategori.update', old('kategori_id')) : ''),
-        editId: @js(old('_method') === 'PUT' ? old('kategori_id', '') : ''),
+        openHapusModal: {{ $errors->any() && old('_method') === 'PUT' && old('kategori_id') ? 'true' : 'false' }},
+        Url: @js(old('_method') === 'PUT' && old('kategori_id') ? route('kategori.update', old('kategori_id')) : ''),
+        Id: @js(old('_method') === 'PUT' ? old('kategori_id', '') : ''),
         editKode: @js(old('_method') === 'PUT' ? old('kode_kategori', '') : ''),
         editNama: @js(old('_method') === 'PUT' ? old('nama_kategori', '') : ''),
     }" class="flex flex-col">
@@ -27,10 +28,10 @@
         </div>
         @endif
 
-        <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
+        <div class="relative overflow-x-auto bg-card shadow-xs rounded-base border border-border">
             <div class="flex items-center justify-between flex-column md:flex-row flex-wrap space-y-4 md:space-y-0 p-4">
                 <div>
-                    <button @click="openModal = true" class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none" type="button">
+                    <button @click="openModal = true" class="text-body bg-card box-border border border-border hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none" type="button">
                         Tambah Kategori
                     </button>
                 </div>
@@ -40,15 +41,15 @@
                         <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                             <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
                         </div>
-                        <input type="text" name="search" value="{{ request('search') }}" id="input-group-1" class="block w-full max-w-96 ps-9 pe-14 py-2 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body" placeholder="Search">
+                        <input type="text" name="search" value="{{ request('search') }}" id="input-group-1" class="block w-full max-w-96 ps-9 pe-14 py-2 bg-card border border-border text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body" placeholder="Search">
                         <div class="absolute inset-y-0 end-0 flex items-center pe-2 pointer-events-none">
-                            <kbd class="px-2 py-0.5 text-xs font-semibold text-heading bg-neutral-tertiary border border-default-medium rounded-base">Enter</kbd>
+                            <kbd class="px-2 py-0.5 text-xs font-semibold text-heading bg-card border border-default-medium rounded-base">Enter</kbd>
                         </div>
                     </div>
                 </form>
             </div>
             <table class="w-full text-sm text-left rtl:text-right text-body">
-                <thead class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default">
+                <thead class="text-sm text-body bg-card border-b rounded-base border-border">
                     <tr>
                         <th scope="col" class="px-6 py-3 font-medium">
                             No
@@ -66,7 +67,7 @@
                 </thead>
                 <tbody>
                     @forelse ($data as $item)
-                    <tr class="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium">
+                    <tr class="bg-card border-b border-border hover:bg-zinc-100 dark:hover:bg-zinc-800">
                         <td class="px-6 py-4">
                             {{ $data->firstItem() + $loop->index }}
                         </td>
@@ -80,18 +81,23 @@
                             <button
                                 type="button"
                                 @click="openEditModal = true;
-                                editUrl = @js(route('kategori.update', $item));
-                                editId = @js($item->getKey());
+                                Url = @js(route('kategori.update', $item));
+                                Id = @js($item->getKey());
                                 editKode = @js(old('_method') === 'PUT' && old('kategori_id') == $item->getKey() ? old('kode_kategori', $item->kode_kategori) : $item->kode_kategori);
                                 editNama = @js(old('_method') === 'PUT' && old('kategori_id') == $item->getKey() ? old('nama_kategori', $item->nama_kategori) : $item->nama_kategori);"
                                 class="text-blue-600 hover:underline font-bold text-xs cursor-pointer"
                             >
                                 Edit
                             </button>
-                            <form action="{{ route('kategori.destroy', $item) }}" method="POST" onsubmit="return confirm('Hapus kategori ini?')">
-                                @csrf @method('DELETE')
-                                <button type="submit" class="text-rose-600 hover:underline font-bold text-xs cursor-pointer">Hapus</button>
-                            </form>
+                            <button
+                                type="button"
+                                @click="openHapusModal = true;
+                                Url = @js(route('kategori.destroy', $item));
+                                Id = @js($item->getKey());"
+                                class="text-rose-600 hover:underline font-bold text-xs cursor-pointer"
+                            >
+                                Hapus
+                            </button>
                         </td>
                     </tr>
                     @empty
@@ -101,7 +107,7 @@
                     @endforelse
                 </tbody>
             </table>
-            <div class="px-6 py-4 border-t border-default">
+            <div class="px-6 py-4">
                 {{ $data->links() }}
             </div>
         </div>
@@ -120,9 +126,9 @@
         >
             <div class="relative p-4 w-full max-w-md max-h-full">
                 <!-- Modal content -->
-                <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
+                <div class="relative bg-card border border-border rounded-base shadow-sm p-4 md:p-6">
                     <!-- Modal header -->
-                    <div class="flex items-center justify-between border-b border-default pb-4 md:pb-5">
+                    <div class="flex items-center justify-between border-b border-border pb-4 md:pb-5">
                         <h3 class="text-lg font-medium text-heading">
                             Tambah Kategori
                         </h3>
@@ -137,21 +143,21 @@
                         <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                             <div class="col-span-2">
                                 <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Kode Kategori</label>
-                                <input type="text" name="kode_kategori" id="kode_kategori" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" required>
+                                <input type="text" name="kode_kategori" id="kode_kategori" class="bg-card border border-border text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" required>
                                 @error('kode_kategori')
                                     <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="col-span-2">
                                 <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Nama Kategori</label>
-                                <input type="text" name="nama_kategori" id="nama_kategori" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" required>
+                                <input type="text" name="nama_kategori" id="nama_kategori" class="bg-card border border-border text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" required>
                                 @error('nama_kategori')
                                     <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror
                             </div>
                         </div>
-                        <div class="flex items-center justify-end space-x-2 border-t border-default pt-4 md:pt-6">
-                            <button @click="openModal = false" type="button" class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Batal</button>
+                        <div class="flex items-center justify-end space-x-2 border-t border-border pt-4 md:pt-6">
+                            <button @click="openModal = false" type="button" class="text-body bg-card box-border border border-border hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Batal</button>
                             <button type="submit" class="inline-flex items-center  text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
                                 Simpan
                             </button>
@@ -175,9 +181,9 @@
         >
             <div class="relative p-4 w-full max-w-md max-h-full">
                 <!-- Modal content -->
-                <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
+                <div class="relative bg-card border border-border rounded-base shadow-sm p-4 md:p-6">
                     <!-- Modal header -->
-                    <div class="flex items-center justify-between border-b border-default pb-4 md:pb-5">
+                    <div class="flex items-center justify-between border-b border-border pb-4 md:pb-5">
                         <h3 class="text-lg font-medium text-heading">
                             Edit Kategori
                         </h3>
@@ -187,32 +193,67 @@
                         </button>
                     </div>
                     <!-- Modal body -->
-                    <form :action="editUrl" method="POST">
+                    <form :action="Url" method="POST">
                         @csrf @method('PUT')
                         <input type="hidden" name="kategori_id" x-model="editId">
                         <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
                             <div class="col-span-2">
                                 <label for="edit_kode_kategori" class="block mb-2.5 text-sm font-medium text-heading">Kode Kategori</label>
-                                <input type="text" name="kode_kategori" id="edit_kode_kategori" x-model="editKode" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body">
+                                <input type="text" name="kode_kategori" id="edit_kode_kategori" x-model="editKode" class="bg-card border border-border text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body">
                                 @error('kode_kategori')
                                     <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="col-span-2">
                                 <label for="edit_nama_kategori" class="block mb-2.5 text-sm font-medium text-heading">Nama Kategori</label>
-                                <input type="text" name="nama_kategori" id="edit_nama_kategori" x-model="editNama" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body">
+                                <input type="text" name="nama_kategori" id="edit_nama_kategori" x-model="editNama" class="bg-card border border-border text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body">
                                 @error('nama_kategori')
                                     <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror
                             </div>
                         </div>
-                        <div class="flex items-center justify-end space-x-2 border-t border-default pt-4 md:pt-6">
-                            <button @click="openEditModal = false" type="button" class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Batal</button>
+                        <div class="flex items-center justify-end space-x-2 border-t border-border pt-4 md:pt-6">
+                            <button @click="openEditModal = false" type="button" class="text-body bg-card box-border border border-border hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Batal</button>
                             <button type="submit" class="inline-flex items-center  text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
                                 Simpan
                             </button>
                         </div>
                     </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Hapus -->
+        <div
+            x-show="openHapusModal"
+            x-cloak
+            x-transition.opacity
+            @keydown.escape.window="openHapusModal = false"
+            @click.self="openHapusModal = false"
+            id="hapus-kategori-modal"
+            tabindex="-1"
+            :aria-hidden="!openHapusModal"
+            class="flex overflow-y-auto overflow-x-hidden fixed inset-0 z-50 justify-center items-center w-full h-full bg-black/50"
+        >
+            <div class="relative p-4 w-full max-w-md max-h-full">
+                <div class="relative bg-card border border-border rounded-base shadow-sm p-4 md:p-6">
+                        <button @click="openHapusModal = false" type="button" class="absolute top-3 end-2.5 text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center" data-modal-hide="popup-modal">
+                            <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/></svg>
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                    <div class="p-4 md:p-5 text-center">
+                        <svg class="mx-auto mb-4 text-fg-disabled w-12 h-12" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 13V8m0 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                        <h3 class="mb-6 text-body">Yakin ingin menghapus?</h3>
+                        <div class="flex items-center space-x-4 justify-center">
+                        <form :action="Url" method="POST">
+                            @csrf @method('DELETE')
+                            <button data-modal-hide="popup-modal" type="submit" class="text-white bg-danger box-border border border-transparent hover:bg-danger-strong focus:ring-4 focus:ring-danger-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                            Hapus
+                            </button>
+                            <button @click="openHapusModal = false" type="button" class="text-body bg-card box-border border border-border hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Batal</button>
+                        </form>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

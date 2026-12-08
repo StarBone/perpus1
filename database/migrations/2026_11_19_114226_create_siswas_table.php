@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('nisn', 20)->nullable()->unique();
             $table->string('nama_siswa', 100)->index();
             $table->string('kelas', 10);
-            $table->enum('jenis_kelamin', ['L', 'P']);
+            $table->enum('jenis_kelamin', ['Laki-Laki', 'Perempuan']);
             $table->timestamps();
         });
     }

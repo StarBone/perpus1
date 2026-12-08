@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Kategori extends Model
 {
@@ -22,4 +23,9 @@ class Kategori extends Model
      * @var array
      */
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
+
+    // public function bukus(): HasMany {
+    //     return $this->hasMany(Buku::class);
+    // }
+
 }

@@ -13,19 +13,19 @@
 @theme inline {
     --color-background: var(--background);
     --color-card: var(--card);
-    --color-border: var(--background);
+    --color-border: var(--border);
 }
 
 :root {
     --background: #fafafa;
     --card: #fafafa;
-    --border: oklch(0.922 0 0);
+    --border: #f4f4f5;
 }
 
 .dark {
     --background: #0a0a0a;
     --card: #171717;
-    --border: oklch(1 0 0 / 10%);
+    --border: #27272a;
 }
 
 [x-cloak] {

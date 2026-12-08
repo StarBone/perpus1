@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-card dark:bg-card border-b border-zinc-100 dark:border-zinc-800">
+<nav x-data="{ open: false }" class="bg-card dark:bg-card border-b border-border">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -18,11 +18,11 @@
                     <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
                         {{ __('Dashboard Admin') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('buku')" :active="request()->routeIs('buku')">
+                    <x-nav-link :href="route('buku.index')" :active="request()->routeIs('buku.index')">
                         {{ __('Buku & Ebook') }}
                     </x-nav-link>
                     <x-nav-link :href="route('pengunjung.index')" :active="request()->routeIs('pengunjung.index')">
-                        {{ __('Siswa & Guru') }}
+                        {{ __('Pengunjung') }}
                     </x-nav-link>
                     <x-nav-link :href="route('rak.index')" :active="request()->routeIs('rak.index')">
                         {{ __('Lokasi Rak') }}
@@ -41,7 +41,7 @@
                 </button>
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
+                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition ease-in-out duration-150">
                             <div>{{ Auth::user()->name }}</div>
 
                             <div class="ms-1">
@@ -62,6 +62,7 @@
                             @csrf
 
                             <x-dropdown-link :href="route('logout')"
+                                    class="text-red-600 dark:text-red-400"
                                     onclick="event.preventDefault();
                                                 this.closest('form').submit();">
                                 {{ __('Log Out') }}
