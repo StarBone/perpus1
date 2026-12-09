@@ -7,28 +7,28 @@
 
     <section class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="bg-neutral-primary-soft block px-6 py-4 border border-default rounded-base shadow-xs hover:bg-neutral-secondary-medium">
+            <div class="bg-card block px-6 py-4 border border-border rounded-base shadow-xs">
                 <h5 class="mb-3 text-sm font-semibold tracking-tight text-body leading-8">Total Buku</h5>
                 <p class="text-heading text-2xl font-semibold">{{ number_format($totalbuku) }}</p>
             </div>
-            <div class="bg-neutral-primary-soft block px-6 py-4 border border-default rounded-base shadow-xs hover:bg-neutral-secondary-medium">
+            <div class="bg-card block px-6 py-4 border border-border rounded-base shadow-xs">
                 <h5 class="mb-3 text-sm font-semibold tracking-tight text-body leading-8">Eksemplar Buku</h5>
                 <p class="text-heading text-2xl font-semibold">{{ number_format($eksampler) }}</p>
             </div>
-            <div class="bg-neutral-primary-soft block px-6 py-4 border border-default rounded-base shadow-xs hover:bg-neutral-secondary-medium">
+            <div class="bg-card block px-6 py-4 border border-border rounded-base shadow-xs">
                 <h5 class="mb-3 text-sm font-semibold tracking-tight text-body leading-8">Total E-book</h5>
                 <p class="text-heading text-2xl font-semibold">{{ number_format($totalebook) }}</p>
             </div>
-            <div class="bg-neutral-primary-soft block px-6 py-4 border border-default rounded-base shadow-xs hover:bg-neutral-secondary-medium">
+            <div class="bg-card block px-6 py-4 border border-border rounded-base shadow-xs">
                 <h5 class="mb-3 text-sm font-semibold tracking-tight text-body leading-8">Pengunjung Hari Ini</h5>
                 <p class="text-heading text-2xl font-semibold">{{ number_format($pengunjung) }}</p>
             </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
-            <div class="bg-neutral-primary-soft block p-6 border border-default rounded-base shadow-xs lg:col-span-2">
+            <div class="bg-card block p-6 border border-border rounded-base shadow-xs lg:col-span-2">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <h5 class="text-xl font-semibold tracking-tight text-heading leading-8">Statistik Pengunjung Masuk</h5>
+                    <h5 class="text-xl font-semibold tracking-tight text-heading leading-8">Pengunjung Masuk</h5>
                     <form action="{{ route('admin.dashboard') }}" method="GET">
                         <select name="filter" onchange="this.form.submit()" class="bg-card border border-border text-heading text-sm rounded-base focus:ring-brand focus:border-brand px-3 py-1.5">
                             <option value="minggu" @selected($filter === 'minggu')>Seminggu Terakhir</option>
@@ -42,8 +42,8 @@
                 </div>
             </div>
 
-            <div class="bg-neutral-primary-soft block p-6 border border-default rounded-base shadow-xs">
-                <h5 class="mb-4 text-xl font-semibold tracking-tight text-heading leading-8">Tabel Pengunjung Terakhir</h5>
+            <div class="bg-card block p-6 border border-border rounded-base shadow-xs">
+                <h5 class="mb-4 text-xl font-semibold tracking-tight text-heading leading-8">Pengunjung Terakhir</h5>
                 <div class="relative overflow-x-auto">
                     <table class="w-full text-sm text-left text-body">
                         <thead class="text-xs uppercase text-body border-b border-border">
@@ -82,7 +82,6 @@
         </div>
     </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const ctx = document.getElementById('pengunjungChart');
@@ -92,21 +91,32 @@
                 type: 'bar',
                 data: {
                     labels: @js($chartLabels),
-                    datasets: [{
-                        label: 'Jumlah Pengunjung',
-                        data: @js($chartData),
-                        backgroundColor: 'rgba(37, 99, 235, 0.75)',
-                        borderColor: 'rgba(37, 99, 235, 1)',
-                        borderWidth: 1,
-                        borderRadius: 4,
-                    }]
+                    datasets: [
+                        {
+                            label: 'Siswa',
+                            data: @js($chartSiswaData),
+                            backgroundColor: 'rgba(37, 99, 235, 0.8)',
+                            borderColor: 'rgba(37, 99, 235, 1)',
+                            borderWidth: 1,
+                            borderRadius: 4,
+                        },
+                        {
+                            label: 'Guru',
+                            data: @js($chartGuruData),
+                            backgroundColor: 'rgba(16, 185, 129, 0.8)',
+                            borderColor: 'rgba(16, 185, 129, 1)',
+                            borderWidth: 1,
+                            borderRadius: 4,
+                        }
+                    ]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
                         legend: {
-                            display: false
+                            display: true,
+                            position: 'top'
                         }
                     },
                     scales: {

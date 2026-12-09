@@ -48,7 +48,7 @@ class PengunjungController extends Controller
             'nisn' => ['nullable', 'string', 'max:20', 'unique:siswas,nisn'],
             'nama_siswa' => ['required', 'string', 'max:100'],
             'kelas' => ['required', 'string', 'max:10'],
-            'jenis_kelamin' => ['required', 'in:Laki-Laki,Perempuan'],
+            'jenis_kelamin' => ['required', 'string'],
         ]);
 
         Siswa::create($validated);
@@ -62,7 +62,7 @@ class PengunjungController extends Controller
             'nisn' => ['nullable', 'string', 'max:20', Rule::unique('siswas', 'nisn')->ignore($siswa->id)],
             'nama_siswa' => ['required', 'string', 'max:100'],
             'kelas' => ['required', 'string', 'max:10'],
-            'jenis_kelamin' => ['required', 'in:Laki-Laki,Perempuan'],
+            'jenis_kelamin' => ['required', 'string'],
         ]);
 
         $siswa->update($validated);

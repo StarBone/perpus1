@@ -105,8 +105,8 @@
                         <td class="px-6 py-4">{{ $data->firstItem() + $loop->index }}</td>
                         <td class="px-6 py-4">{{ $item->kode_buku }}</td>
                         <td class="px-6 py-4">{{ $item->judul }}</td>
-                        <td class="px-6 py-4">{{ $item->kategori->nama_kategori ?? '-' }}</td>
-                        <td class="px-6 py-4">{{ $item->rak->nama_rak ?? '-' }}</td>
+                        <td class="px-6 py-4">{{ $item->kategori_id }}</td>
+                        <td class="px-6 py-4">{{ $item->rak_id }}</td>
                         <td class="px-6 py-4">{{ $item->jumlah_stok }}</td>
                         <td class="px-6 py-4">{{ $item->kondisi }}</td>
                         <td class="px-6 py-4">
@@ -119,8 +119,8 @@
                                         pengarang: @js($item->pengarang),
                                         penerbit: @js($item->penerbit),
                                         tahunTerbit: @js($item->tahun_terbit),
-                                        kategori: @js($item->kategori->nama_kategori ?? '-'),
-                                        lokasiRak: @js($item->rak->nama_rak ?? '-'),
+                                        kategori: @js($item->kategori_id),
+                                        lokasiRak: @js($item->rak_id),
                                         stok: @js($item->jumlah_stok),
                                         kondisi: @js($item->kondisi),
                                         coverUrl: @js($item->cover_buku ? asset('storage/' . $item->cover_buku) : ''),
@@ -218,7 +218,7 @@
                         <td class="px-6 py-4">{{ $item->kode_buku }}</td>
                         <td class="px-6 py-4">{{ $item->judul }}</td>
                         <td class="px-6 py-4">{{ $item->pengarang }}</td>
-                        <td class="px-6 py-4">{{ $item->kategori->nama_kategori ?? '-' }}</td>
+                        <td class="px-6 py-4">{{ $item->kategori_id }}</td>
                         <td class="px-6 py-4">{{ $item->tahun_terbit }}</td>
                         <td class="px-6 py-4">
                             <a href="{{ asset('storage/' . $item->file_ebook) }}" target="_blank" class="text-blue-600 hover:underline font-medium text-xs">

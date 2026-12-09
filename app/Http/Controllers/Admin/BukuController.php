@@ -59,7 +59,7 @@ class BukuController extends Controller
         return view('admin.buku.index', compact('data', 'ebooks', 'kategoris', 'raks'));
     }
 
-    public function store(Request $request, Buku $buku) {
+    public function store(Request $request) {
         $validate = $request->validate([
             'kode_buku'     => ['required', 'string', 'max:50'],
             'judul' => ['required', 'string', 'max:50'],
